@@ -160,6 +160,15 @@ if(TARGET antsMotionCorr AND TARGET PrintHeader)
       -P ${CMAKE_CURRENT_SOURCE_DIR}/antsMotionCorrWriteDisplacementTest.cmake)
 endif()
 
+## antsMotionCorr GDF/SyN stages honor metric sampling and --random-seed.
+if(TARGET antsMotionCorr)
+  add_test(NAME antsMotionCorrDeformableSamplingSeedTest
+    COMMAND ${CMAKE_COMMAND}
+      -DANTS_MOTION_CORR=$<TARGET_FILE:antsMotionCorr>
+      -DTEST_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}/antsMotionCorrDeformableSamplingSeedTest
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/antsMotionCorrDeformableSamplingSeedTest.cmake)
+endif()
+
 ## antsAI says why it fails without -v.
 if(TARGET antsAI)
   add_test(NAME antsAIErrorMessagesTest

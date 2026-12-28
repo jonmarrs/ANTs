@@ -1557,6 +1557,10 @@ ants_motion(itk::ants::CommandLineParser * parser)
           itk::ImageRegistrationMethodv4<FixedImageType, FixedImageType, GaussianDisplacementFieldTransformType>;
         typename DisplacementFieldRegistrationType::Pointer displacementFieldRegistration =
           DisplacementFieldRegistrationType::New();
+        if (antsRandomSeed != 0)
+        {
+          displacementFieldRegistration->MetricSamplingReinitializeSeed(antsRandomSeed);
+        }
 
         typename GaussianDisplacementFieldTransformType::Pointer outputDisplacementFieldTransform =
           displacementFieldRegistration->GetModifiableTransform();
@@ -1637,6 +1641,10 @@ ants_motion(itk::ants::CommandLineParser * parser)
           itk::SyNImageRegistrationMethod<FixedImageType, FixedImageType, DisplacementFieldTransformType>;
         typename DisplacementFieldRegistrationType::Pointer displacementFieldRegistration =
           DisplacementFieldRegistrationType::New();
+        if (antsRandomSeed != 0)
+        {
+          displacementFieldRegistration->MetricSamplingReinitializeSeed(antsRandomSeed);
+        }
 
         typename DisplacementFieldTransformType::Pointer outputDisplacementFieldTransform =
           displacementFieldRegistration->GetModifiableTransform();
@@ -1713,6 +1721,9 @@ ants_motion(itk::ants::CommandLineParser * parser)
         displacementFieldRegistration->SetShrinkFactorsPerLevel(shrinkFactorsPerLevel);
         displacementFieldRegistration->SetSmoothingSigmasPerLevel(smoothingSigmasPerLevel);
         displacementFieldRegistration->SetSmoothingSigmasAreSpecifiedInPhysicalUnits(smoothingSigmasAreInPhysicalUnits);
+        displacementFieldRegistration->SetMetricSamplingStrategy(
+          static_cast<typename DisplacementFieldRegistrationType::MetricSamplingStrategyEnum>(metricSamplingStrategy));
+        displacementFieldRegistration->SetMetricSamplingPercentage(samplingPercentage);
         displacementFieldRegistration->SetLearningRate(learningRate);
         displacementFieldRegistration->SetConvergenceThreshold(1.e-8);
         displacementFieldRegistration->SetConvergenceWindowSize(10);
